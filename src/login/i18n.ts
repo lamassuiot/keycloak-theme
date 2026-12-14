@@ -19,7 +19,8 @@ const { I18nProvider, useI18n } = i18nBuilder
             loginAccountTitle: "Login to your account",
             loginAccountSubtitle: "Choose how you'd like to sign in",
             registerTitle: "Register a new account",
-            showcaseTitle: "Industrial PKI for end-to-end IoT identity management",
+            showcaseTitle: "Sovereign PKI, trusted identity for every",
+            showcaseTitleMark: "connected device",
             showcaseDescription:
                 "Centralize device issuance, validation, and lifecycle management on a platform ready for industrial operations.",
             email: "Email",
@@ -35,8 +36,8 @@ const { I18nProvider, useI18n } = i18nBuilder
             loginAccountTitle: "Inicia sesión en tu cuenta",
             loginAccountSubtitle: "Elige cómo deseas iniciar sesión",
             registerTitle: "Crear una cuenta nueva",
-            showcaseTitle:
-                "PKI industrial para gestionar identidades IoT de extremo a extremo",
+            showcaseTitle: "PKI soberana, identidad confiable para cada",
+            showcaseTitleMark: "dispositivo conectado",
             showcaseDescription:
                 "Centraliza la emisión, validación y el ciclo de vida de los dispositivos en una plataforma lista para la operación industrial.",
             email: "Correo electrónico",
@@ -52,7 +53,8 @@ const { I18nProvider, useI18n } = i18nBuilder
             loginAccountTitle: "Inicia sessió al teu compte",
             loginAccountSubtitle: "Tria com vols iniciar la sessió",
             registerTitle: "Crea un compte nou",
-            showcaseTitle: "PKI industrial per gestionar identitats IoT de cap a cap",
+            showcaseTitle: "PKI sobirana, identitat de confiança per a cada",
+            showcaseTitleMark: "dispositiu connectat",
             showcaseDescription:
                 "Centralitza l'emissió, la validació i el cicle de vida dels dispositius en una plataforma preparada per a l'operació industrial.",
             email: "Correu electrònic",
@@ -68,8 +70,8 @@ const { I18nProvider, useI18n } = i18nBuilder
             loginAccountTitle: "Hasi saioa zure kontuan",
             loginAccountSubtitle: "Aukeratu nola hasi nahi duzun saioa",
             registerTitle: "Erregistratu kontu berri bat",
-            showcaseTitle:
-                "PKI industriala, muturretik muturrerako IoT identitate-kudeaketarako",
+            showcaseTitle: "PKI subiranoa, konfiantzazko identitatea",
+            showcaseTitleMark: "konektatutako gailu bakoitzarentzat",
             showcaseDescription:
                 "Gailuen jaulkipena, balidazioa eta bizi-zikloaren kudeaketa zentralizatu operazio industrialetarako prestatutako plataforma batean.",
             email: "E-maila",

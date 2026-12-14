@@ -15,7 +15,7 @@ export default defineConfig({
             themeName: "lamassu-theme-v3",
             keycloakVersionTargets: {
                 "22-to-25": false,
-                "all-other-versions": "lamassu-theme-v3.jar"
+                "all-other-versions": "lamassu-theme.jar"
             },
             postBuild: async buildContext => {
                 await buildEmailTheme({

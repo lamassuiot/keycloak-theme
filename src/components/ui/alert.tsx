@@ -1,23 +1,29 @@
 import { cn } from "@/components/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
-import { AlertTriangle, Info, XCircle } from "lucide-react";
+import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react";
 import * as React from "react";
-import { MdCheckCircle } from "react-icons/md";
 
+/*
+ * Borderless callout: a tinted surface with a thicker accent bar on the left.
+ * The variant colours the bar, the tint and the icon; text keeps the
+ * foreground colour so it stays readable in both themes.
+ */
 const alertVariants = cva(
-    "relative w-full rounded-lg border px-5 py-4 text-sm flex items-center gap-4 transition-all",
+    "relative flex w-full items-start gap-3 border-l-[3px] px-4 py-3 text-sm text-foreground [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
     {
         variants: {
             variant: {
-                info: "bg-card text-card-foreground",
-                success: "bg-emerald-50/50 border-emerald-200 text-emerald-900 dark:bg-emerald-500/5 dark:border-emerald-500/20 dark:text-emerald-400",
-                warning: "bg-amber-50/50 border-amber-200 text-amber-900 dark:bg-amber-500/5 dark:border-amber-500/20 dark:text-amber-400",
-                error: "bg-destructive/5 border-destructive/20 text-destructive",
-            },
+                info: "border-l-primary bg-primary/[0.06] [&>svg]:text-primary dark:bg-white/[0.06]",
+                success:
+                    "border-l-emerald-500 bg-emerald-500/[0.08] [&>svg]:text-emerald-600 dark:bg-emerald-400/10 dark:[&>svg]:text-emerald-400",
+                warning:
+                    "border-l-amber-500 bg-amber-500/[0.09] [&>svg]:text-amber-600 dark:bg-amber-400/10 dark:[&>svg]:text-amber-400",
+                error: "border-l-destructive bg-destructive/[0.07] [&>svg]:text-destructive dark:bg-destructive/[0.12]"
+            }
         },
         defaultVariants: {
-            variant: "info",
-        },
+            variant: "info"
+        }
     }
 );
 
@@ -36,9 +42,9 @@ function Alert({
 }: AlertProps) {
     const Icon = {
         info: Info,
-        error: XCircle,
-        warning: AlertTriangle,
-        success: MdCheckCircle,
+        error: CircleX,
+        warning: TriangleAlert,
+        success: CircleCheck,
     }[variant as string] || Info;
 
     return (
@@ -48,9 +54,9 @@ function Alert({
             className={cn(alertVariants({ variant }), className)}
             {...props}
         >
-            {showIcon && <Icon className="size-5 shrink-0" data-slot="alert-icon" />}
+            {showIcon && <Icon aria-hidden="true" data-slot="alert-icon" />}
             {/* We use a div wrapper for children to ensure Title and Description stack vertically */}
-            <div className="flex flex-col gap-0.5 flex-1">
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {children}
             </div>
         </div>
@@ -62,7 +68,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
         <div
             data-slot="alert-title"
             className={cn(
-                "font-medium leading-none tracking-tight",
+                "font-medium leading-5 tracking-tight",
                 className
             )}
             {...props}
@@ -78,7 +84,7 @@ function AlertDescription({
         <div
             data-slot="alert-description"
             className={cn(
-                "text-muted-foreground text-sm [&_p]:leading-relaxed",
+                "text-sm leading-5 text-foreground/80 [&_p]:leading-relaxed",
                 className
             )}
             {...props}
